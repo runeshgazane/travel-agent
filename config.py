@@ -10,4 +10,4 @@ OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY")
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 def get_llm():
-    return ChatGroq(model=os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b"))
+    return ChatGroq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"))

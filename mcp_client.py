@@ -1,5 +1,6 @@
 import os
-
+import sys
+from pathlib import Path
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
 from config import (
@@ -7,6 +8,18 @@ from config import (
     OPENWEATHER_API_KEY,
     TAVILY_API_KEY,
 )
+
+BASE_DIR = Path(__file__).resolve().parent
+print(f"BASE_DIR: {BASE_DIR}")
+
+AVIATION_MCP_DIR = BASE_DIR / "aviationstack-mcp"
+print(f"AVIATION_MCP_DIR: {AVIATION_MCP_DIR}")
+AVIATION_PYTHON = AVIATION_MCP_DIR / ".venv" / "Scripts" / "python.exe"
+print(f"AVIATION_PYTHON: {AVIATION_PYTHON}")
+
+WEATHER_SERVER = BASE_DIR / "weather_mcp_server.py"
+print(f"WEATHER_SERVER: {WEATHER_SERVER}")
+
 
 # Create MCP Client
 client = MultiServerMCPClient(
@@ -18,24 +31,28 @@ client = MultiServerMCPClient(
 
         "aviationstack": {
             "transport": "stdio",
-            "command": r"C:\Users\RGazane\OneDrive - Genzeon Corporation\Travel - AI Agent\aviationstack-mcp\.venv\Scripts\python.exe",
+            "command": str(AVIATION_PYTHON),
             "args": [
                 "-m",
                 "aviationstack_mcp",
                 "mcp",
                 "run"
             ],
+            "cwd": str(AVIATION_MCP_DIR),
             "env": {
+                **os.environ,
                 "AVIATION_STACK_API_KEY": AVIATION_STACK_API_KEY
             }
-        }   ,
+        },
+
         "weather": {
             "transport": "stdio",
-            "command": r"C:\Users\RGazane\OneDrive - Genzeon Corporation\Travel - AI Agent\venv\Scripts\python.exe",
+            "command": sys.executable,
             "args": [
-                r"C:\Users\RGazane\OneDrive - Genzeon Corporation\Travel - AI Agent\weather_mcp_server.py"
+                str(WEATHER_SERVER)
             ],
             "env": {
+                **os.environ,
                 "OPENWEATHER_API_KEY": OPENWEATHER_API_KEY
             }
         }

@@ -13,3 +13,4 @@ requests
 streamlit
 langchain_mcp_adapters
 mcp
+pathlib
