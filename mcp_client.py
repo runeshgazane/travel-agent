@@ -14,8 +14,8 @@ print(f"BASE_DIR: {BASE_DIR}")
 
 AVIATION_MCP_DIR = BASE_DIR / "aviationstack-mcp"
 print(f"AVIATION_MCP_DIR: {AVIATION_MCP_DIR}")
-AVIATION_PYTHON = AVIATION_MCP_DIR / ".venv" / "Scripts" / "python.exe"
-print(f"AVIATION_PYTHON: {AVIATION_PYTHON}")
+# AVIATION_PYTHON = AVIATION_MCP_DIR / ".venv" / "Scripts" / "python.exe"
+# print(f"AVIATION_PYTHON: {AVIATION_PYTHON}")
 
 WEATHER_SERVER = BASE_DIR / "weather_mcp_server.py"
 print(f"WEATHER_SERVER: {WEATHER_SERVER}")
@@ -31,7 +31,8 @@ client = MultiServerMCPClient(
 
         "aviationstack": {
             "transport": "stdio",
-            "command": str(AVIATION_PYTHON),
+            "command": sys.executable,  
+            # "command": str(AVIATION_PYTHON),
             "args": [
                 "-m",
                 "aviationstack_mcp",
